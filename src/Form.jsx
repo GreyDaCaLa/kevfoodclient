@@ -18,26 +18,26 @@ export default function ContactForm() {
   };
 
   const handleSubmit = (e) => {
-    // e.preventDefault();
+    e.preventDefault();
     
-    // // For Netlify forms, we need to submit with the correct format
-    // const form = e.target;
-    // fetch('/', {
-    //   method: 'POST',
-    //   headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    //   body: new URLSearchParams(new FormData(form)).toString()
-    // })
-    //   .then(() => {
-    //     setSubmitted(true);
-    //     setFormData({
-    //       name: '',
-    //       email: '',
-    //       phone: '',
-    //       number: '',
-    //       quantity: ''
-    //     });
-    //   })
-    //   .catch((error) => console.error('Form submission error:', error));
+    // For Netlify forms, we need to submit with the correct format
+    const form = e.target;
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    })
+      .then(() => {
+        setSubmitted(true);
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          number: '',
+          quantity: ''
+        });
+      })
+      .catch((error) => console.error('Form submission error:', error));
   };
 
   return (
